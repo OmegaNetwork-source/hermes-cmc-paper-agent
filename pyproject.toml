@@ -1,0 +1,11 @@
+[project]
+name = "hermes-cmc-paper-agent"
+version = "0.1.0"
+description = "Autonomous, explainable paper-trading agent on CoinMarketCap data (#BuildwithCMC)"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+
+[project.scripts]
+hermes-cmc = "hermes_cmc.cli:main"
+hermes-cmc-mcp = "hermes_cmc.mcp_server:main"

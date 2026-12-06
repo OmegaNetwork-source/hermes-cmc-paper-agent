@@ -1,0 +1,4 @@
+$ curl -sS -H 'Accept: application/json' 'https://pro-api.coinmarketcap.com/public-api/v2/cryptocurrency/quotes/latest?symbol=BTC'
+# fetched 2026-12-06T15:16:36Z
+{"status":{"timestamp":"2026-12-06T15:16:36.705Z","error_code":1005,"error_message":"An API Key is required for this call.","elapsed":1,"credit_count":0,"notice":null}}
+# HTTP 403

@@ -1,0 +1,371 @@
+{
+  "ts_utc": "2026-12-06T15:17:19+00:00",
+  "mode": "paper",
+  "cmc_access": "keyless",
+  "regime": {
+    "label": "CAPITULATION",
+    "risk_score": 0.087,
+    "fear_greed": 3,
+    "fear_greed_label": "Extreme fear",
+    "fear_greed_7d_delta": -5.29,
+    "total_mcap_usd": 1694516156480.219,
+    "total_mcap_24h_pct": 7.288,
+    "btc_dominance": 54.711,
+    "btc_dominance_24h_pct": 0.617,
+    "altcoin_season_index": 65,
+    "cmc20_24h_pct": 8.76,
+    "stablecoin_mcap_share": 15.59,
+    "reasons": [
+      "Fear & Greed at 3 (Extreme fear): historically a contrarian accumulation zone",
+      "Total market cap +7.29% vs yesterday ($1.69T)",
+      "Fear & Greed 3 vs prior-week avg: -5.3",
+      "CMC20 index +8.76% over 24h",
+      "Altcoin Season Index 65/100 (mixed)",
+      "BTC dominance 54.71% (+0.62% 24h); stablecoins 15.6% of total cap"
+    ]
+  },
+  "plan_meta": {
+    "target_exposure": 0.308,
+    "style": "staged contrarian accumulation of majors, only on a confirmed bounce",
+    "target_weights": {
+      "SOL": 0.1039,
+      "ETH": 0.1172,
+      "HYPE": 0.0869
+    },
+    "picks": [
+      "SOL",
+      "ETH",
+      "HYPE"
+    ],
+    "equity_before": 9995.49
+  },
+  "top_scores": [
+    {
+      "cmc_id": 4030,
+      "symbol": "ALGO",
+      "name": "Algorand",
+      "rank": 44,
+      "price": 0.1300702017527206,
+      "market_cap": 1181713092.7958724,
+      "pct_1h": 5.692156874391,
+      "pct_24h": 13.710200822964,
+      "pct_7d": 64.095663173943,
+      "pct_30d": 37.304139059048,
+      "turnover": 0.3266,
+      "momentum": 1.0,
+      "rebound": 0.0,
+      "score": 0.6,
+      "trend_up": true,
+      "daily_vol": 0.0517,
+      "notes": [
+        "SMA7 > SMA20; daily vol 5.2%"
+      ]
+    },
+    {
+      "cmc_id": 5426,
+      "symbol": "SOL",
+      "name": "Solana",
+      "rank": 7,
+      "price": 61.370185607122735,
+      "market_cap": 36396010228.875725,
+      "pct_1h": 0.761690185235,
+      "pct_24h": 11.903924272843,
+      "pct_7d": -14.634199529511,
+      "pct_30d": -32.454746824229,
+      "turnover": 0.1428,
+      "momentum": 0.273,
+      "rebound": 0.585,
+      "score": 0.521,
+      "trend_up": false,
+      "daily_vol": 0.0409,
+      "notes": [
+        "SMA7 < SMA20; daily vol 4.1%"
+      ]
+    },
+    {
+      "cmc_id": 1027,
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "rank": 2,
+      "price": 1429.750735093779,
+      "market_cap": 174828843936.36115,
+      "pct_1h": 0.387196943758,
+      "pct_24h": 9.956406215219,
+      "pct_7d": -13.637397367303,
+      "pct_30d": -35.748500475739,
+      "turnover": 0.1094,
+      "momentum": 0.259,
+      "rebound": 0.543,
+      "score": 0.487,
+      "trend_up": false,
+      "daily_vol": 0.0339,
+      "notes": [
+        "SMA7 < SMA20; daily vol 3.4%"
+      ]
+    },
+    {
+      "cmc_id": 6535,
+      "symbol": "NEAR",
+      "name": "NEAR Protocol",
+      "rank": 19,
+      "price": 2.9725099079930266,
+      "market_cap": 3904823330.9723425,
+      "pct_1h": 1.129770631221,
+      "pct_24h": 13.525657749504,
+      "pct_7d": 0.484159469811,
+      "pct_30d": -21.445469473475,
+      "turnover": 0.214,
+      "momentum": 0.542,
+      "rebound": 0.0,
+      "score": 0.422,
+      "trend_up": true,
+      "daily_vol": 0.055,
+      "notes": [
+        "SMA7 > SMA20; daily vol 5.5%"
+      ]
+    },
+    {
+      "cmc_id": 74,
+      "symbol": "DOGE",
+      "name": "Dogecoin",
+      "rank": 12,
+      "price": 0.04842841564232425,
+      "market_cap": 7605489101.42459,
+      "pct_1h": 1.111673662002,
+      "pct_24h": 12.828742751324,
+      "pct_7d": -16.299051752863,
+      "pct_30d": -33.403207357093,
+      "turnover": 0.1051,
+      "momentum": 0.273,
+      "rebound": 0.652,
+      "score": 0.417,
+      "trend_up": false,
+      "daily_vol": 0.0423,
+      "notes": [
+        "SMA7 < SMA20; daily vol 4.2%"
+      ]
+    },
+    {
+      "cmc_id": 32196,
+      "symbol": "HYPE",
+      "name": "Hyperliquid",
+      "rank": 9,
+      "price": 61.961788058274365,
+      "market_cap": 15532941085.404438,
+      "pct_1h": -0.053026982824,
+      "pct_24h": 9.030943214592,
+      "pct_7d": -3.525032718197,
+      "pct_30d": -21.417389941467,
+      "turnover": 0.0872,
+      "momentum": 0.346,
+      "rebound": 0.127,
+      "score": 0.407,
+      "trend_up": true,
+      "daily_vol": 0.0382,
+      "notes": [
+        "SMA7 > SMA20; daily vol 3.8%"
+      ]
+    },
+    {
+      "cmc_id": 1,
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "rank": 1,
+      "price": 46154.17708535762,
+      "market_cap": 928618581394.1139,
+      "pct_1h": 0.36116363986,
+      "pct_24h": 8.625240759175,
+      "pct_7d": -22.856249596588,
+      "pct_30d": -38.901749229525,
+      "turnover": 0.0511,
+      "momentum": 0.05,
+      "rebound": 0.789,
+      "score": 0.404,
+      "trend_up": null,
+      "daily_vol": null,
+      "notes": []
+    },
+    {
+      "cmc_id": 1437,
+      "symbol": "ZEC",
+      "name": "Zcash",
+      "rank": 10,
+      "price": 824.4464625111199,
+      "market_cap": 14015557933.929724,
+      "pct_1h": -0.358334920909,
+      "pct_24h": 4.869141433495,
+      "pct_7d": 12.495436306727,
+      "pct_30d": -39.511172053278,
+      "turnover": 0.0839,
+      "momentum": 0.392,
+      "rebound": 0.0,
+      "score": 0.393,
+      "trend_up": null,
+      "daily_vol": null,
+      "notes": []
+    },
+    {
+      "cmc_id": 24478,
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "rank": 39,
+      "price": 3.5234780478340673e-06,
+      "market_cap": 1457917768.7795954,
+      "pct_1h": 0.982337775996,
+      "pct_24h": 25.283379738895,
+      "pct_7d": 0.633268340478,
+      "pct_30d": -31.178651747687,
+      "turnover": 0.4766,
+      "momentum": 0.534,
+      "rebound": 0.0,
+      "score": 0.39,
+      "trend_up": null,
+      "daily_vol": null,
+      "notes": []
+    },
+    {
+      "cmc_id": 30171,
+      "symbol": "ENA",
+      "name": "Ethena",
+      "rank": 43,
+      "price": 0.09391207748432383,
+      "market_cap": 1276617303.302527,
+      "pct_1h": 1.080413239033,
+      "pct_24h": 11.102157820874,
+      "pct_7d": -6.377800523903,
+      "pct_30d": -44.623970559128,
+      "turnover": 0.2128,
+      "momentum": 0.429,
+      "rebound": 0.255,
+      "score": 0.384,
+      "trend_up": null,
+      "daily_vol": null,
+      "notes": []
+    }
+  ],
+  "orders": [],
+  "fills": [],
+  "portfolio": {
+    "cash": 6916.92,
+    "equity": 9995.49,
+    "pnl_pct": -0.045,
+    "exposure": 0.308,
+    "positions": {
+      "SOL": {
+        "qty": 16.85076711,
+        "avg_price": 61.362192,
+        "mark": 61.370186
+      },
+      "ETH": {
+        "qty": 0.80049925,
+        "avg_price": 1429.108145,
+        "mark": 1429.750735
+      },
+      "HYPE": {
+        "qty": 14.52375516,
+        "avg_price": 62.10515,
+        "mark": 61.961788
+      }
+    }
+  },
+  "api_calls": [
+    {
+      "endpoint": "/v1/global-metrics/quotes/latest",
+      "http_status": 429,
+      "latency_ms": 272,
+      "credit_count": 0
+    },
+    {
+      "endpoint": "/v1/global-metrics/quotes/latest",
+      "http_status": 429,
+      "latency_ms": 52,
+      "credit_count": 0
+    },
+    {
+      "endpoint": "/v1/global-metrics/quotes/latest",
+      "http_status": 429,
+      "latency_ms": 253,
+      "credit_count": 0
+    },
+    {
+      "endpoint": "/v1/global-metrics/quotes/latest",
+      "http_status": 429,
+      "latency_ms": 252,
+      "credit_count": 0
+    },
+    {
+      "endpoint": "/v1/global-metrics/quotes/latest",
+      "http_status": 200,
+      "latency_ms": 930,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/fear-and-greed/latest",
+      "http_status": 200,
+      "latency_ms": 254,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/fear-and-greed/historical",
+      "http_status": 200,
+      "latency_ms": 251,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v1/altcoin-season-index/latest",
+      "http_status": 200,
+      "latency_ms": 259,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/index/cmc20-latest",
+      "http_status": 200,
+      "latency_ms": 265,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v1/cryptocurrency/listings/latest",
+      "http_status": 200,
+      "latency_ms": 476,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "http_status": 200,
+      "latency_ms": 328,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "http_status": 200,
+      "latency_ms": 254,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "http_status": 200,
+      "latency_ms": 260,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "http_status": 200,
+      "latency_ms": 127,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "http_status": 200,
+      "latency_ms": 87,
+      "credit_count": 1
+    },
+    {
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "http_status": 200,
+      "latency_ms": 482,
+      "credit_count": 1
+    }
+  ],
+  "narrative": "Market regime: CAPITULATION (risk score +0.09). Fear & Greed is 3 (Extreme fear), total crypto market cap is +7.29% on the day, and the CMC20 index moved +8.76%. Playbook: staged contrarian accumulation of majors, only on a confirmed bounce; target exposure 31% of equity. No orders this cycle: portfolio already matches the plan. All fills are simulated (paper mode); no exchange, wallet or real money is touched.",
+  "narrator": "template"
+}

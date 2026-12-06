@@ -1,0 +1,7 @@
+== Hermes CMC Paper Agent | 2026-12-06T15:17:19+00:00 | mode=paper | cmc=keyless ==
+REGIME  CAPITULATION  risk=+0.09  F&G=3 (Extreme fear)  mcap24h=+7.29%  CMC20=8.76%  altseason=65
+PLAN    staged contrarian accumulation of majors, only on a confirmed bounce | target exposure 31% | picks SOL, ETH, HYPE
+ORDER   none
+PAPER   equity $9,995.49 (-0.04%)  cash $6,916.92  exposure 31%
+CALLS   /v1/global-metrics/quotes/latest[429]  /v1/global-metrics/quotes/latest[429]  /v1/global-metrics/quotes/latest[429]  /v1/global-metrics/quotes/latest[429]  /v1/global-metrics/quotes/latest[200]  /v3/fear-and-greed/latest[200]  /v3/fear-and-greed/historical[200]  /v1/altcoin-season-index/latest[200]  /v3/index/cmc20-latest[200]  /v1/cryptocurrency/listings/latest[200]  /v3/cryptocurrency/quotes/historical[200]  /v3/cryptocurrency/quotes/historical[200]  /v3/cryptocurrency/quotes/historical[200]  /v3/cryptocurrency/quotes/historical[200]  /v3/cryptocurrency/quotes/historical[200]  /v3/cryptocurrency/quotes/historical[200]
+WHY     Market regime: CAPITULATION (risk score +0.09). Fear & Greed is 3 (Extreme fear), total crypto market cap is +7.29% on the day, and the CMC20 index moved +8.76%. Playbook: staged contrarian accumulation of majors, only on a confirmed bounce; target exposure 31% of equity. No orders this cycle: portfolio already matches the plan. All fills are simulated (paper mode); no exchange, wallet or real money is touched.

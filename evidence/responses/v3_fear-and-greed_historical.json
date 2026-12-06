@@ -1,0 +1,76 @@
+{
+  "request": {
+    "ts_utc": "2026-12-06T15:17:09+00:00",
+    "mode": "keyless",
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/historical?limit=8",
+    "endpoint": "/v3/fear-and-greed/historical",
+    "params": {
+      "limit": 8
+    },
+    "request_headers": {
+      "Accept": "application/json",
+      "User-Agent": "hermes-cmc-paper-agent/0.1 (+#BuildwithCMC)"
+    },
+    "http_status": 200,
+    "latency_ms": 251,
+    "cmc_status": {
+      "timestamp": "2026-12-06T15:17:09.568Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 2,
+      "credit_count": 1
+    }
+  },
+  "response": {
+    "data": [
+      {
+        "timestamp": "1796428800",
+        "value": 2,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1796342400",
+        "value": 3,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1796256000",
+        "value": 7,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1796169600",
+        "value": 10,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1796083200",
+        "value": 10,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1795996800",
+        "value": 10,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1795910400",
+        "value": 9,
+        "value_classification": "Extreme fear"
+      },
+      {
+        "timestamp": "1795824000",
+        "value": 9,
+        "value_classification": "Extreme fear"
+      }
+    ],
+    "status": {
+      "timestamp": "2026-12-06T15:17:09.568Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 2,
+      "credit_count": 1
+    }
+  }
+}

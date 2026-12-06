@@ -1,0 +1,4 @@
+$ curl -sS -H 'Accept: application/json' 'https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest'
+# fetched 2026-12-06T15:16:32Z
+{"data":{"value":3,"update_time":"2026-12-06T15:08:10.031Z","value_classification":"Extreme fear"},"status":{"timestamp":"2026-12-06T15:16:32.373Z","error_code":"0","error_message":"","elapsed":2,"credit_count":1}}
+# HTTP 200

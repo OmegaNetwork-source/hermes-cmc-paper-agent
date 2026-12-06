@@ -1,0 +1,7 @@
+== Hermes CMC Paper Agent | 2026-12-06T15:15:13+00:00 | mode=paper | cmc=keyless ==
+REGIME  CAPITULATION  risk=+0.09  F&G=3 (Extreme fear)  mcap24h=+7.47%  CMC20=8.64%  altseason=65
+PLAN    staged contrarian accumulation of majors, only on a confirmed bounce | target exposure 31% | picks SOL, ETH, HYPE
+ORDER   BUY  SOL       $1,034  CAPITULATION: target 10.3% (now 0.0%); score +0.52, 24h +11.8%, 7d -14.7%
+ORDER   BUY  ETH       $1,144  CAPITULATION: target 11.4% (now 0.0%); score +0.48, 24h +10.3%, 7d -13.7%
+ORDER   BUY  HYPE        $902  CAPITULATION: target 9.0% (now 0.0%); score +0.42, 24h +9.4%, 7d -3.3%
+PAPER   equity $9,995.38 (-0.05%)  cash $6,916.92  exposure 31%

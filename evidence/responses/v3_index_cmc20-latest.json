@@ -1,0 +1,220 @@
+{
+  "request": {
+    "ts_utc": "2026-12-06T15:17:11+00:00",
+    "mode": "keyless",
+    "method": "GET",
+    "url": "https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-latest",
+    "endpoint": "/v3/index/cmc20-latest",
+    "params": {},
+    "request_headers": {
+      "Accept": "application/json",
+      "User-Agent": "hermes-cmc-paper-agent/0.1 (+#BuildwithCMC)"
+    },
+    "http_status": 200,
+    "latency_ms": 265,
+    "cmc_status": {
+      "timestamp": "2026-12-06T15:17:11.783Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 4,
+      "credit_count": 1
+    }
+  },
+  "response": {
+    "data": {
+      "value": 97.13,
+      "value_24h_percentage_change": 8.76,
+      "last_update": "2026-12-06T15:17:11.000Z",
+      "next_update": "2026-12-06T15:17:12.000Z",
+      "constituents": [
+        {
+          "id": 1,
+          "priceUsd": 46155.99138413225,
+          "units": 0.00144954373134,
+          "name": "Bitcoin",
+          "symbol": "BTC",
+          "url": "https://coinmarketcap.com/currencies/bitcoin",
+          "weight": 68.89
+        },
+        {
+          "id": 1027,
+          "priceUsd": 1429.750735093779,
+          "units": 0.00880786380062,
+          "name": "Ethereum",
+          "symbol": "ETH",
+          "url": "https://coinmarketcap.com/currencies/ethereum",
+          "weight": 12.97
+        },
+        {
+          "id": 1839,
+          "priceUsd": 453.94289802624223,
+          "units": 0.00948617049911,
+          "name": "BNB",
+          "symbol": "BNB",
+          "url": "https://coinmarketcap.com/currencies/bnb",
+          "weight": 4.43
+        },
+        {
+          "id": 52,
+          "priceUsd": 0.7705134395031695,
+          "units": 4.57106618377517,
+          "name": "XRP",
+          "symbol": "XRP",
+          "url": "https://coinmarketcap.com/currencies/xrp",
+          "weight": 3.63
+        },
+        {
+          "id": 5426,
+          "priceUsd": 61.36899312502549,
+          "units": 0.04263867758905,
+          "name": "Solana",
+          "symbol": "SOL",
+          "url": "https://coinmarketcap.com/currencies/solana",
+          "weight": 2.7
+        },
+        {
+          "id": 1958,
+          "priceUsd": 0.2619827505902705,
+          "units": 6.85857771961518,
+          "name": "TRON",
+          "symbol": "TRX",
+          "url": "https://coinmarketcap.com/currencies/tron",
+          "weight": 1.85
+        },
+        {
+          "id": 32196,
+          "priceUsd": 61.96240488205124,
+          "units": 0.01812224778699,
+          "name": "Hyperliquid",
+          "symbol": "HYPE",
+          "url": "https://coinmarketcap.com/currencies/hyperliquid",
+          "weight": 1.15
+        },
+        {
+          "id": 1437,
+          "priceUsd": 824.4334614208532,
+          "units": 0.00122684511172,
+          "name": "Zcash",
+          "symbol": "ZEC",
+          "url": "https://coinmarketcap.com/currencies/zcash",
+          "weight": 1.04
+        },
+        {
+          "id": 74,
+          "priceUsd": 0.04842841564232425,
+          "units": 11.28920678347009,
+          "name": "Dogecoin",
+          "symbol": "DOGE",
+          "url": "https://coinmarketcap.com/currencies/dogecoin",
+          "weight": 0.56
+        },
+        {
+          "id": 1975,
+          "priceUsd": 7.566693157550471,
+          "units": 0.05542367758025,
+          "name": "Chainlink",
+          "symbol": "LINK",
+          "url": "https://coinmarketcap.com/currencies/chainlink",
+          "weight": 0.43
+        },
+        {
+          "id": 2010,
+          "priceUsd": 0.12739259530189082,
+          "units": 2.64351466918985,
+          "name": "Cardano",
+          "symbol": "ADA",
+          "url": "https://coinmarketcap.com/currencies/cardano",
+          "weight": 0.35
+        },
+        {
+          "id": 512,
+          "priceUsd": 0.12036451284094885,
+          "units": 2.54584498966194,
+          "name": "Stellar",
+          "symbol": "XLM",
+          "url": "https://coinmarketcap.com/currencies/stellar",
+          "weight": 0.32
+        },
+        {
+          "id": 6535,
+          "priceUsd": 2.9725099079930266,
+          "units": 0.09332180736163,
+          "name": "NEAR Protocol",
+          "symbol": "NEAR",
+          "url": "https://coinmarketcap.com/currencies/near-protocol",
+          "weight": 0.29
+        },
+        {
+          "id": 1831,
+          "priceUsd": 175.02436244260042,
+          "units": 0.00142921049103,
+          "name": "Bitcoin Cash",
+          "symbol": "BCH",
+          "url": "https://coinmarketcap.com/currencies/bitcoin-cash",
+          "weight": 0.26
+        },
+        {
+          "id": 37263,
+          "priceUsd": 0.07210258816269402,
+          "units": 2.92455628399847,
+          "name": "Canton",
+          "symbol": "CC",
+          "url": "https://coinmarketcap.com/currencies/canton-network",
+          "weight": 0.21
+        },
+        {
+          "id": 2,
+          "priceUsd": 33.30463736418108,
+          "units": 0.00554738603923,
+          "name": "Litecoin",
+          "symbol": "LTC",
+          "url": "https://coinmarketcap.com/currencies/litecoin",
+          "weight": 0.19
+        },
+        {
+          "id": 7083,
+          "priceUsd": 4.019813086119573,
+          "units": 0.04540962459667,
+          "name": "Uniswap",
+          "symbol": "UNI",
+          "url": "https://coinmarketcap.com/currencies/uniswap",
+          "weight": 0.19
+        },
+        {
+          "id": 5805,
+          "priceUsd": 5.635721192136365,
+          "units": 0.03142720927675,
+          "name": "Avalanche",
+          "symbol": "AVAX",
+          "url": "https://coinmarketcap.com/currencies/avalanche",
+          "weight": 0.19
+        },
+        {
+          "id": 20947,
+          "priceUsd": 0.5946180578263953,
+          "units": 0.29079138045325,
+          "name": "Sui",
+          "symbol": "SUI",
+          "url": "https://coinmarketcap.com/currencies/sui",
+          "weight": 0.18
+        },
+        {
+          "id": 11419,
+          "priceUsd": 0.805173487864263,
+          "units": 0.21097059285215,
+          "name": "Gram (prev. Toncoin)",
+          "symbol": "GRAM",
+          "url": "https://coinmarketcap.com/currencies/gram",
+          "weight": 0.17
+        }
+      ]
+    },
+    "status": {
+      "timestamp": "2026-12-06T15:17:11.783Z",
+      "error_code": "0",
+      "error_message": "",
+      "elapsed": 4,
+      "credit_count": 1
+    }
+  }
+}

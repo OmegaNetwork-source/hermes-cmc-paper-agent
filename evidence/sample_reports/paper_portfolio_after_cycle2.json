@@ -1,0 +1,59 @@
+{
+  "cash": 6916.92,
+  "starting_cash": 10000.0,
+  "positions": {
+    "SOL": {
+      "symbol": "SOL",
+      "cmc_id": 5426,
+      "qty": 16.850767107650405,
+      "avg_price": 61.36219160791524
+    },
+    "ETH": {
+      "symbol": "ETH",
+      "cmc_id": 1027,
+      "qty": 0.8004992510911554,
+      "avg_price": 1429.1081452488818
+    },
+    "HYPE": {
+      "symbol": "HYPE",
+      "cmc_id": 32196,
+      "qty": 14.523755162043486,
+      "avg_price": 62.10515048871762
+    }
+  },
+  "ledger": [
+    {
+      "ts_utc": "2026-12-06T15:15:13+00:00",
+      "side": "BUY",
+      "symbol": "SOL",
+      "qty": 16.85076711,
+      "price": 61.362192,
+      "notional_usd": 1034.0,
+      "fee_usd": 1.03,
+      "reason": "CAPITULATION: target 10.3% (now 0.0%); score +0.52, 24h +11.8%, 7d -14.7%",
+      "mode": "PAPER"
+    },
+    {
+      "ts_utc": "2026-12-06T15:15:13+00:00",
+      "side": "BUY",
+      "symbol": "ETH",
+      "qty": 0.80049925,
+      "price": 1429.108145,
+      "notional_usd": 1144.0,
+      "fee_usd": 1.14,
+      "reason": "CAPITULATION: target 11.4% (now 0.0%); score +0.48, 24h +10.3%, 7d -13.7%",
+      "mode": "PAPER"
+    },
+    {
+      "ts_utc": "2026-12-06T15:15:13+00:00",
+      "side": "BUY",
+      "symbol": "HYPE",
+      "qty": 14.52375516,
+      "price": 62.10515,
+      "notional_usd": 902.0,
+      "fee_usd": 0.9,
+      "reason": "CAPITULATION: target 9.0% (now 0.0%); score +0.42, 24h +9.4%, 7d -3.3%",
+      "mode": "PAPER"
+    }
+  ]
+}
