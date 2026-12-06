@@ -1,149 +1,123 @@
-# Hermes CMC Paper Agent
+# Hermes Pro CMC Agent
 
-**An autonomous, explainable crypto trading agent that reads the market through the CoinMarketCap API and trades a paper portfolio. Paper and dry-run only: no exchange, no wallet, no real money.**
+**A lite, open-source slice of [Hermes Pro](https://olympus.omeganetwork.co/hermes/pro): the chat-first Web3 copilot, running a CoinMarketCap-powered paper-trading agent.**
 
-Built for **Build with CMC: API Hackathon, Round 2**, track **AI Agents and Automation**. #BuildwithCMC
+Built for the CoinMarketCap **Build with CMC API** hackathon (#BuildwithCMC). **Paper only. No real trades, no wallets, no exchange.**
 
-Most "AI trading bots" let a language model guess at trades. Hermes does it the other way round:
+![Hermes Pro CMC Agent](screenshots/04-cmc-dashboard.png)
 
-1. **Observe**: pull live market state from CoinMarketCap (global metrics, Fear & Greed, Altcoin Season, CMC20, listings, daily history).
-2. **Orient**: turn that into a **market regime** (CAPITULATION / FEAR / NEUTRAL / GREED / EUPHORIA) with a risk score from -1 to +1, and score the top 50 non-stablecoin assets on momentum, rebound and liquidity.
-3. **Decide**: a **deterministic, auditable risk policy** picks names, sizes them by inverse volatility, caps each at 20%, and applies stop-loss and take-profit exits.
-4. **Act**: fill orders on a **paper broker** at CMC prices with fees and slippage modelled.
-5. **Explain**: an LLM (any OpenAI-compatible endpoint, e.g. local Ollama) writes a plain-English rationale citing the real numbers. **The LLM explains decisions. It never makes them.**
+## What this is
 
-It also ships as an **MCP server**, so Claude Desktop, Cursor or any MCP client can ask "what's the market regime?" or "plan my trades" and get live CMC-grounded answers.
+Hermes Pro is a private, full-featured app: chat with any AI engine, wallets, agents, Forge and more. This repo is the small public piece of it, with the same look and the CMC agent in one standalone Next.js app (Next 16, React 19). Type `run CMC cycle` in the Hermes chat, or open the CMC dashboard, and the agent will:
 
-```
-== Hermes CMC Paper Agent | 2026-12-06T15:15:13+00:00 | mode=paper | cmc=keyless ==
-REGIME  CAPITULATION  risk=+0.09  F&G=3 (Extreme fear)  mcap24h=+7.47%  CMC20=8.64%  altseason=65
-PLAN    staged contrarian accumulation of majors, only on a confirmed bounce | target exposure 31% | picks SOL, ETH, HYPE
-ORDER   BUY  SOL       $1,034  CAPITULATION: target 10.3% (now 0.0%); score +0.52, 24h +11.8%, 7d -14.7%
-ORDER   BUY  ETH       $1,144  CAPITULATION: target 11.4% (now 0.0%); score +0.48, 24h +10.3%, 7d -13.7%
-ORDER   BUY  HYPE        $902  CAPITULATION: target 9.0% (now 0.0%); score +0.42, 24h +9.4%, 7d -3.3%
-PAPER   equity $9,995.38 (-0.05%)  cash $6,916.92  exposure 31%
-```
-(Real output from a live run on 6 Dec 2026. Full report: [`evidence/sample_reports/`](evidence/sample_reports/).)
+1. **Observe**: pull live CoinMarketCap data (about 12 API calls per cycle).
+2. **Orient**: classify the market regime (CAPITULATION, FEAR, NEUTRAL, GREED or EUPHORIA) from Fear & Greed, global metrics, CMC20 and the Altcoin Season Index.
+3. **Decide**: score the top 50 non-stablecoin assets and pick targets with a deterministic policy (per-name caps, stop-loss, take-profit, rebalance bands). No LLM places orders.
+4. **Act**: simulate fills on a paper account (10 bps fee, 5 bps slippage). The account lives in your browser's localStorage.
+5. **Explain**: show orders with their reasoning, the paper P&L, and the full CMC API call log (endpoint, status, latency, credits).
 
-## Demo
+The Hermes Pro integration of this agent lives in the private Hermes Pro app (a preview branch, not production). This repo is the open-source lite version.
 
-- Video: [DEMO VIDEO LINK]. A captioned cut is rendered from the real run output with `python demo/render_demo.py hermes-cmc-demo.mp4` (needs Pillow and ffmpeg).
-- Raw terminal output from the live runs: [`demo/run_output_cycle1.txt`](demo/run_output_cycle1.txt), [`demo/run_output_cycle2.txt`](demo/run_output_cycle2.txt), [`demo/run_output_dryrun.txt`](demo/run_output_dryrun.txt).
+## Also in this repo: the Python reference agent and MCP server
 
-## CoinMarketCap endpoints used
-
-| Endpoint | Used for |
-|---|---|
-| `GET /v1/cryptocurrency/listings/latest` | Universe of top assets: price, market cap, volume, 1h/24h/7d/30d change, tags (to drop stablecoins) |
-| `GET /v3/cryptocurrency/quotes/latest` | Marking held positions that fell out of the screen |
-| `GET /v3/cryptocurrency/quotes/historical` | 30 daily closes per finalist: SMA7 vs SMA20 trend filter and realised volatility for sizing |
-| `GET /v1/global-metrics/quotes/latest` | Total market cap and its daily change, BTC dominance and its change, stablecoin share |
-| `GET /v3/fear-and-greed/latest` | Sentiment level, which picks the regime |
-| `GET /v3/fear-and-greed/historical` | Sentiment trend (today vs prior-week average) and bounce confirmation |
-| `GET /v1/altcoin-season-index/latest` | Rotation: BTC-led vs alt-led market |
-| `GET /v3/index/cmc20-latest` | Large-cap momentum and bounce confirmation |
-| `GET /v2/simple/price` | Lightweight price check (client helper) |
-
-One full cycle costs about 12 calls (about 12 credits on a keyed plan). At the default 15-minute interval that's about 1,150 calls a day.
-
-## Evidence of real API calls
-
-- [`evidence/api_calls.jsonl`](evidence/api_calls.jsonl): every request the agent made: URL, params, HTTP status, latency, CMC `status` block (credit_count, error_code). Retries after HTTP 429 are visible too.
-- [`evidence/responses/`](evidence/responses/): the full JSON response for each endpoint, paired with its request.
-- [`evidence/curl/`](evidence/curl/): plain `curl` calls and raw responses, including a 403 (key-only endpoint) and a 429 (keyless rate limit).
-- [`evidence/mcp_session.jsonl`](evidence/mcp_session.jsonl): an MCP client session calling `cmc_market_regime` live.
-- [`evidence/sample_reports/`](evidence/sample_reports/): the Markdown/JSON report from each cycle and the resulting paper portfolio.
-
-Any API key is replaced with `<REDACTED_CMC_API_KEY>` before it reaches a log. These runs used the keyless endpoint, so no key was involved.
-
-## Run it
-
-Python 3.10+, **standard library only**, so there's nothing to install.
+`python-agent/` holds the original zero-dependency Python implementation of the same agent (`python -m hermes_cmc run`), its MCP server for Claude Desktop and Cursor, the evidence of real CMC API calls (`python-agent/evidence/`), and 13 offline tests. The Next.js app in this folder is the Hermes Pro UI port of that engine.
 
 ```bash
-git clone <this repo> && cd hermes-cmc-paper-agent
-
-# 1) No key needed: uses CMC's Keyless Public API (https://pro-api.coinmarketcap.com/public-api)
-python -m hermes_cmc run                     # one dry-run cycle: plan only, no state change
-python -m hermes_cmc run --mode paper        # simulate fills and persist state/portfolio.json
-python -m hermes_cmc loop --mode paper --interval 900   # autonomous agent, every 15 min
-python -m hermes_cmc regime                  # just the market regime as JSON
-python -m hermes_cmc portfolio               # paper portfolio
-python -m hermes_cmc --evidence evidence run # also log redacted requests/responses
-
-# 2) With your own key (higher limits, full catalogue): same code, same parsing
-export CMC_API_KEY=...        # never commit this; .env is gitignored
-python -m hermes_cmc run --mode paper
-
-# 3) Optional LLM narration (any OpenAI-compatible server)
-export HERMES_LLM_BASE_URL=http://localhost:11434/v1   # e.g. Ollama
-export HERMES_LLM_MODEL=gemma3:4b
-python -m hermes_cmc run
-
-# Tests: offline, against real captured CMC responses
+cd python-agent
+python -m hermes_cmc run            # dry-run on the keyless CMC API
+python -m hermes_cmc.mcp_server     # MCP tools
 python -m unittest -v
 ```
 
-### Use it from an LLM (MCP)
+## Screenshots
 
-```json
-{ "mcpServers": { "hermes-cmc": { "command": "python", "args": ["-m", "hermes_cmc.mcp_server"],
-  "cwd": "/path/to/hermes-cmc-paper-agent", "env": { "CMC_API_KEY": "optional" } } } }
-```
-Tools: `cmc_market_regime`, `cmc_screen_assets`, `hermes_plan_trades` (dry-run only), `hermes_paper_portfolio`.
+Real captures of the running app with live CoinMarketCap data:
 
-## Architecture
+| Chat-first (type `run CMC cycle`) | Regime, orders and paper P&L in chat |
+|---|---|
+| ![Home](screenshots/01-hermes-home.png) | ![Chat cycle](screenshots/02-chat-cmc-cycle.png) |
+| ![Orders and portfolio](screenshots/03-chat-orders-portfolio.png) | ![Dashboard](screenshots/04-cmc-dashboard.png) |
+| ![Watchlist and API log](screenshots/05-cmc-watchlist-api-log.png) | ![Agents](screenshots/06-agents-coming-in-hermes-pro.png) |
 
-```
-            +-------------------- CoinMarketCap API ---------------------+
-            | listings | quotes(+hist) | global-metrics | F&G | altseason | CMC20 |
-            +---------------------------+---------------------------------+
-                                        |  client.py: keyed or keyless, backoff on 429,
-                                        |  redacted evidence log
-                     +------------------v------------------+
-                     | signals.py                          |
-                     |  build_regime()  -> Regime          |
-                     |  score_listings()-> AssetScore[]    |
-                     |  enrich_with_history() SMA / vol    |
-                     +------------------+------------------+
-                                        |
-                     +------------------v------------------+      +-------------------+
-                     | policy.py  (deterministic)          |      | narrator.py       |
-                     |  regime playbook -> exposure        +----->| LLM or template   |
-                     |  inverse-vol weights, 20% cap       |      | explains, never   |
-                     |  stop-loss -12%, take-profit +25%   |      | decides           |
-                     +------------------+------------------+      +-------------------+
-                                        |
-                     +------------------v------------------+
-                     | broker.py  PaperPortfolio           |  state/portfolio.json
-                     |  10 bps fee, 5 bps slippage, ledger |
-                     +------------------+------------------+
-                                        |
-              agent.py run_cycle() -> reports/latest.md|json  <- cli.py (run / loop)
-                                                          <- mcp_server.py (MCP tools)
+## Quick start
+
+```bash
+git clone https://github.com/OmegaNetwork-source/hermes-cmc-paper-agent.git
+cd hermes-cmc-paper-agent
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Details are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Feedback on the API itself is in [`docs/API_NOTE.md`](docs/API_NOTE.md).
+A cycle takes about 4 to 5 seconds on the keyless API (12 calls, throttled). Repeat clicks within 30 seconds are served from a short in-memory cache.
 
-## Regime playbook
+### Configuration
 
-| Regime | Trigger (Fear & Greed) | Target exposure* | Universe | Style |
-|---|---|---|---|---|
-| CAPITULATION | 12 or below | 30% (10% until a bounce is confirmed by CMC20 > 0 or F&G rising) | top 10 | staged contrarian accumulation |
-| FEAR | 13-35 | 25% | top 20 | large caps with improving momentum |
-| NEUTRAL | 36-64 | 50% | top 30 | balanced momentum + rebound |
-| GREED | 65-84 | 70% | top 50 | momentum rotation, alts allowed |
-| EUPHORIA | 85 or above | 25% | top 10 | take profits |
+No key is needed. Optionally copy `.env.example` to `.env.local` and set `CMC_API_KEY` to use your own CoinMarketCap key (keyed API). The key is read on the server only and is never sent to the browser or committed.
 
-*Scaled by (1 + 0.3 × risk score), where the risk score blends sentiment level and trend, total-cap breadth, CMC20 momentum, altcoin season and BTC-dominance drift.
+| Variable | Required | Description |
+|---|---|---|
+| `CMC_API_KEY` | No | Your CoinMarketCap API key. Empty means the keyless public API (shared rate limit; a 429 is retried with backoff and shows up in the call log). |
+
+## API
+
+| Route | What it does |
+|---|---|
+| `POST /api/cmc-agent` with `{ "mode": "paper" or "dry-run", "portfolio": <saved paper state> }` | Runs one full cycle and returns the brief: regime, scored watchlist, orders with reasons, fills, portfolio, narrative and API call log. |
+| `GET /api/cmc-agent?action=regime` | Market regime only (5 CMC calls). |
+| `GET /api/cmc-agent?action=run` | One stateless dry-run cycle. |
+
+The posted portfolio state is validated server-side (numeric ranges, symbol format, position count). Any `mode` other than `paper` is a dry run; there is no live mode.
+
+## CoinMarketCap endpoints used
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /v1/cryptocurrency/listings/latest` | Top assets: price, market cap, volume, 1h/24h/7d/30d changes |
+| `GET /v3/cryptocurrency/quotes/historical` | 30-day history for volatility and the SMA7 vs SMA20 trend |
+| `GET /v3/cryptocurrency/quotes/latest` | Marks for held positions that fall outside the top list |
+| `GET /v1/global-metrics/quotes/latest` | Total market cap, BTC dominance, stablecoin share |
+| `GET /v3/fear-and-greed/latest` and `/historical` | Sentiment level and its trend vs the prior week |
+| `GET /v1/altcoin-season-index/latest` | BTC-led vs alt-led rotation |
+| `GET /v3/index/cmc20-latest` | Large-cap momentum, used to confirm a bounce |
+
+## Project structure
+
+```
+src/
+  app/
+    api/cmc-agent/route.js   # server route that talks to CMC
+    page.js                  # chat-first Hermes UI + dashboard state
+    globals.css              # Hermes Pro design tokens
+  components/
+    HermesShell.js           # icon rail, wordmark, top bar
+    ChatSidebar.js           # Chat / Agents tabs
+    ChatView.js              # hero, chat messages, composer
+    CMCAgentPanel.js         # full CMC dashboard
+    CMCCards.js              # regime, watchlist, orders, portfolio, API log
+  lib/cmc-agent/             # CMC client, signals, policy, paper broker
+```
+
+Rail items other than Chat and CMC (Forge, Computer, Inbox, Automate, Setup) are "Coming in Hermes Pro" stubs.
+
+## Tests
+
+```bash
+npm test
+```
+
+16 offline tests (Node's built-in runner) on real captured CMC responses: regime bounds, stablecoin exclusion, weight caps, stop-loss and take-profit, paper fills conserving value, live mode refused, key redaction, portfolio round-trip and validation, and the response cache.
 
 ## Safety
 
-- `live` mode does not exist: `run_cycle` asserts `mode in ("dry-run", "paper")`.
-- No exchange SDKs, no private keys, no wallets.
-- API keys are read from the environment only, redacted in every log, and `.env` is gitignored.
-- This is not financial advice. It's a research and education tool.
+- Paper only: `runCycle` throws for any mode other than `paper` or `dry-run`.
+- No wallet, no exchange SDK, no private keys, no auth, no database.
+- The optional CMC key stays on the server and is redacted from any logged request.
+- This repo contains no private Hermes Pro code.
+
+## Get the full Hermes Pro
+
+Engines (Cursor, ChatGPT, Claude, Antigravity, local models), wallets and DEX, agents that work like a team, Forge, Companion and more: **[Hermes Pro](https://olympus.omeganetwork.co/hermes/pro)**.
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE). Not financial advice.
