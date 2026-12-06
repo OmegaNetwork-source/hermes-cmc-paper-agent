@@ -1,0 +1,20 @@
+{
+  "name": "hermes-cmc-paper-agent",
+  "version": "2.0.0",
+  "description": "Hermes Pro CMC Agent: a lite, open-source slice of Hermes Pro. CoinMarketCap-powered paper-trading agent. Build with CMC API hackathon.",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test src/lib/cmc-agent/__tests__/cmc-agent.test.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
